@@ -1,4 +1,4 @@
-#pragma  once
+#pragma once
 #include<sys/epoll.h>
 
 class Epoll
@@ -13,17 +13,24 @@ public:
     {
 
     }
-    int  eventAdd()
+    int eventMod(int fd,struct epoll_event* event)
     {
-
+        return eventCtl(EPOLL_CTL_MOD,fd,event);
     }
-    int eventDel()
-    {
-        
-    }
-    void eventCtl()
-    {
 
+    int  eventAdd(int fd,struct epoll_event* event)
+    {
+       return eventCtl(EPOLL_CTL_ADD,fd,event);
+    }
+
+    int eventDel(int fd,struct epoll_event* event)
+    {
+       return eventCtl(EPOLL_CTL_DEL,fd,event);
+    }
+    
+    int eventCtl(int op,int fd,struct epoll_event* event)
+    {
+    return epoll_ctl(_epollFd,op,fd,event);
     }
 
     int eventWait(struct epoll_event* events,const int& num,const int& timeout)
@@ -33,5 +40,4 @@ public:
 
 private:
     int _epollFd;
-
 };

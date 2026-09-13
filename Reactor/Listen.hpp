@@ -1,10 +1,18 @@
 #pragma once
-#include"Connection.hpp"
+
 #include"log.hpp"
+#include"Connection.hpp"
+#include"IOManage.hpp"
 class Listen : public Connection
 {
 public:
     Listen()
+    {
+        
+    }
+    Listen(int fd,Hander_t hander_t)
+        :Connection(fd)
+        ,_hander_t(hander_t)
     {
 
     }
@@ -12,12 +20,12 @@ public:
     {
 
     }
-    ssize_t sendMessage()
+    ssize_t sendMessage() override
     {
-
+        return 0;
     }
     
-    bool recvMessage()
+    int recvMessage() override
     {
        //到达这里说明事件已经准备就绪了,可以直接进行事件处理
         int newFd = accept(_socketFd,_client.getSockAddrIn(),_client.getLenAddress());
@@ -30,11 +38,26 @@ public:
         else
         {
             //接收并且添加到_map之中
-            _R->addConnections(newFd,*this);
+            IOManage* io = new IOManage(newFd,_hander_t);
+            _R->addConnection(*io);
+            return  true;
         }
         return true;
+    }
+
+
+    int getSocketFd() override
+    {
+        return _socketFd;
 
     }
+ 
+    std::string getClientData() override
+    {
+        return "";
+    }
+    
 protected:
+    Hander_t _hander_t;
 
 };
