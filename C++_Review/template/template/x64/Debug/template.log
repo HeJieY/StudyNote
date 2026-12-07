@@ -1,0 +1,4 @@
+﻿  template.cpp
+D:\Linux_Develop\StudyNote\C++_Review\template\template\template.cpp(1,1): warning C4819: 该文件包含不能在当前代码页(936)中表示的字符。请将该文件保存为 Unicode 格式以防止数据丢失
+D:\Linux_Develop\StudyNote\C++_Review\template\template\template.cpp(81,1): error C4716: “Fun<double *>”: 必须返回一个值
+D:\Linux_Develop\StudyNote\C++_Review\template\template\template.cpp(69,1): error C4716: “Fun<double>”: 必须返回一个值
